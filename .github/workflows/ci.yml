@@ -109,13 +109,14 @@ jobs:
           ( * ) zig build -Dverbose -freference-trace --verbose ;;
           esac
 
-      - name: Test ${{ matrix.repo }}.zig examples
-        env:
-          REPO: "${{ matrix.repo }}"
-        shell: 'bash'
-        run: |
-          set -x
-          case "${REPO}" in
-          ( 'cimgui' ) env -C ./examples zig build -freference-trace --verbose ;;
-          ( * ) ;;
-          esac
+          # TODO: add it again when Zig will stabilize its build system
+          #- name: Test ${{ matrix.repo }}.zig examples
+          #  env:
+          #    REPO: "${{ matrix.repo }}"
+          #  shell: 'bash'
+          #  run: |
+          #    set -x
+          #    case "${REPO}" in
+          #    ( 'cimgui' ) env -C ./examples zig build -freference-trace --verbose ;;
+          #    ( * ) ;;
+          #    esac
